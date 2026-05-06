@@ -10,3 +10,9 @@ Thumbs.db
 *.swp
 *.swo
 *~
+
+# Node / Next
+node_modules/
+.next/
+out/
+dist/

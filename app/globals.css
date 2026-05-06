@@ -1,0 +1,381 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    background-color: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: #fff;
+    font-family: monospace;
+}
+
+#stage {
+    position: relative;
+    width: auto;
+    height: auto;
+    max-width: 100vw;
+    max-height: 100vh;
+}
+
+canvas {
+    display: block;
+    max-width: 100vw;
+    max-height: 100vh;
+    width: auto;
+    height: auto;
+    image-rendering: pixelated;
+}
+
+#barrier {
+    z-index: 2;
+    pointer-events: none;
+}
+
+#composite {
+    z-index: 1;
+}
+
+#overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.95);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    transition: opacity 0.3s;
+}
+
+#overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#startBtn {
+    padding: 16px 48px;
+    font-size: 16px;
+    background: #fff;
+    color: #000;
+    border: 2px solid #fff;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-family: monospace;
+}
+
+#startBtn:hover {
+    background: #000;
+    color: #fff;
+}
+
+#uiContainer {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    z-index: 50;
+}
+
+#buttonPanel {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.control-btn {
+    padding: 12px 24px;
+    font-size: 14px;
+    background: #fff;
+    color: #000;
+    border: 2px solid #fff;
+    cursor: pointer;
+    font-family: monospace;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: background 0.2s, color 0.2s;
+    width: 200px;
+    box-sizing: border-box;
+    text-align: left;
+}
+
+.control-btn:hover {
+    background: #000;
+    color: #fff;
+}
+
+.control-btn.active {
+    background: #000;
+    color: #fff;
+}
+
+.control-btn:focus {
+    outline: none;
+}
+
+.control-btn:active {
+    background: #000;
+    color: #fff;
+}
+
+@media (hover: none) {
+    .control-btn:hover {
+        background: #fff;
+        color: #000;
+    }
+}
+
+#settingsPanel {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    background: rgba(0,0,0,0.9);
+    margin-bottom: 8px;
+    width: 200px;
+}
+
+#settingsPanel.open {
+    max-height: 350px;
+}
+
+#settingsContent {
+    padding: 15px;
+    width: 170px;
+}
+
+#settingsPanel label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 12px;
+    color: #fff;
+}
+
+#settingsPanel input[type="range"] {
+    width: 100%;
+    margin-bottom: 20px;
+    margin-top: 20px;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    background: #444;
+    outline: none;
+    border-radius: 3px;
+}
+
+#settingsPanel input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    background: #fff;
+    cursor: pointer;
+    border-radius: 50%;
+}
+
+#settingsPanel input[type="range"]::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+    background: #fff;
+    cursor: pointer;
+    border-radius: 50%;
+    border: none;
+}
+
+#settingsPanel input[type="range"]::-moz-range-track {
+    background: #444;
+    height: 6px;
+    border-radius: 3px;
+}
+
+.slider-value {
+    float: right;
+    font-weight: bold;
+}
+
+#uiContainer.hidden {
+    display: none;
+}
+
+#aboutModal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.9);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+}
+
+#aboutModal.open {
+    display: flex;
+}
+
+#aboutContent {
+    background: #000;
+    border: 2px solid #fff;
+    padding: 30px;
+    max-width: 400px;
+    font-family: monospace;
+    color: #fff;
+    margin: 20px;
+}
+
+#aboutContent h2 {
+    margin: 0 0 20px 0;
+    font-size: 20px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+#aboutContent p {
+    margin: 0 0 15px 0;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+#aboutContent p:last-of-type {
+    margin-bottom: 20px;
+}
+
+#aboutContent a {
+    color: #fff;
+    text-decoration: underline;
+}
+
+#aboutContent a:hover {
+    color: #aaa;
+}
+
+#closeAbout {
+    padding: 10px 20px;
+    background: #fff;
+    color: #000;
+    border: 2px solid #fff;
+    cursor: pointer;
+    font-family: monospace;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    width: 100%;
+}
+
+#closeAbout:hover {
+    background: #000;
+    color: #fff;
+}
+
+#uploadModal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.9);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+}
+
+#uploadModal.open {
+    display: flex;
+}
+
+#uploadContent {
+    background: #000;
+    border: 2px solid #fff;
+    padding: 30px;
+    max-width: 400px;
+    font-family: monospace;
+    color: #fff;
+    margin: 20px;
+}
+
+#uploadContent h2 {
+    margin: 0 0 15px 0;
+    font-size: 20px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.upload-warning {
+    background: rgba(255,255,255,0.1);
+    padding: 10px;
+    margin-bottom: 20px;
+    font-size: 12px;
+    line-height: 1.5;
+    border: 1px solid #fff;
+}
+
+.upload-slot {
+    margin-bottom: 20px;
+}
+
+.upload-slot label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.upload-slot input[type="file"] {
+    width: 100%;
+    padding: 8px;
+    background: #000;
+    color: #fff;
+    border: 2px solid #fff;
+    font-family: monospace;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.upload-slot input[type="file"]::file-selector-button {
+    background: #fff;
+    color: #000;
+    border: none;
+    padding: 6px 12px;
+    font-family: monospace;
+    font-weight: bold;
+    cursor: pointer;
+    margin-right: 10px;
+}
+
+.file-count {
+    font-size: 11px;
+    margin-top: 5px;
+    color: #aaa;
+}
+
+#uploadButtons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+#uploadButtons button {
+    flex: 1;
+    padding: 10px 20px;
+    background: #fff;
+    color: #000;
+    border: 2px solid #fff;
+    cursor: pointer;
+    font-family: monospace;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#uploadButtons button:hover {
+    background: #000;
+    color: #fff;
+}
+
+#uploadButtons button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
